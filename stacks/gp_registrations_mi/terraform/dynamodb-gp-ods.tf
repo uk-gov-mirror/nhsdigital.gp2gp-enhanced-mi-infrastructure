@@ -74,3 +74,22 @@ resource "aws_iam_policy" "dynamodb_policy_bulk_ods_data_lambda" {
     ]
   })
 }
+
+resource "aws_dynamodb_table_item" "dev_gp_ods_test_data" {
+  count      = var.environment == "dev" ? 1 : 0
+
+  table_name = aws_dynamodb_table.mi_api_gp_ods.name
+  hash_key   = aws_dynamodb_table.mi_api_gp_ods.hash_key
+
+  item = <<ITEM
+{
+  "PracticeOdsCode": {"S": "ABC123"},
+  "IcbOdsCode": {"S": "123ABC"},
+  "LastUpdated": {"S": "2026-03-18T04:00:12.660197+0000"},
+  "PracticeName": {"S": "TEST MEDICAL CENTRE"},
+  "PracticeStatus": {"S": "Active"},
+  "SupplierLastUpdated": {"S": "2026-03-18T04:00:12.660197+0000"},
+  "SupplierName": {"S": "TEST NAME"}
+}
+ITEM
+}
