@@ -76,12 +76,12 @@ resource "aws_iam_policy" "dynamodb_policy_bulk_icb_ods_data_lambda" {
 }
 
 resource "aws_dynamodb_table_item" "dev_requesting_icb_ods_test_data" {
-  count      = var.environment == "dev" ? 1 : 0
+  count = var.environment == "dev" ? 1 : 0
 
   table_name = aws_dynamodb_table.mi_api_icb_ods.name
-  hash_key   = aws_dynamodb_table.mi_api_icb_ods.hash_key
+  hash_key   = aws_dynamodb_table.mi_api_icb_ods.hash_keyF
 
-item = <<ITEM
+  item = <<ITEM
 {
   "IcbOdsCode": {"S": "123ABC"},
   "IcbName": {"S": "TEST ICB NAME"},
@@ -89,16 +89,15 @@ item = <<ITEM
   "LastUpdated": {"S": "2026-03-18T04:00:12.660197+0000"},
 }
 ITEM
-
 }
 
 resource "aws_dynamodb_table_item" "dev_sending_icb_ods_test_data" {
-  count      = var.environment == "dev" ? 1 : 0
+  count = var.environment == "dev" ? 1 : 0
 
   table_name = aws_dynamodb_table.mi_api_icb_ods.name
   hash_key   = aws_dynamodb_table.mi_api_icb_ods.hash_key
 
-item = <<ITEM
+  item = <<ITEM
 {
   "IcbOdsCode": {"S": "123XYZ"},
   "IcbName": {"S": "SENDING TEST ICB NAME"},
@@ -106,5 +105,4 @@ item = <<ITEM
   "LastUpdated": {"S": "2026-03-18T04:00:12.660197+0000"},
 }
 ITEM
-
 }

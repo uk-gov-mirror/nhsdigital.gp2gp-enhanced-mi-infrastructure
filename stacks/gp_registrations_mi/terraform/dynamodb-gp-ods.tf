@@ -52,7 +52,6 @@ resource "aws_iam_policy" "dynamodb_policy_ods_enrichment_lambda" {
   })
 }
 
-
 resource "aws_iam_policy" "dynamodb_policy_bulk_ods_data_lambda" {
   name = "dynamodb_${aws_dynamodb_table.mi_api_gp_ods.name}_bulk_update_lambda_policy"
   path = "/"
@@ -76,7 +75,7 @@ resource "aws_iam_policy" "dynamodb_policy_bulk_ods_data_lambda" {
 }
 
 resource "aws_dynamodb_table_item" "dev_requesting_gp_ods_test_data" {
-  count      = var.environment == "dev" ? 1 : 0
+  count = var.environment == "dev" ? 1 : 0
 
   table_name = aws_dynamodb_table.mi_api_gp_ods.name
   hash_key   = aws_dynamodb_table.mi_api_gp_ods.hash_key
@@ -95,7 +94,7 @@ ITEM
 }
 
 resource "aws_dynamodb_table_item" "dev_sending_gp_ods_test_data" {
-  count      = var.environment == "dev" ? 1 : 0
+  count = var.environment == "dev" ? 1 : 0
 
   table_name = aws_dynamodb_table.mi_api_gp_ods.name
   hash_key   = aws_dynamodb_table.mi_api_gp_ods.hash_key
