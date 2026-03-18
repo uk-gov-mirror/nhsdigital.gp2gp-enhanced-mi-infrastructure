@@ -83,7 +83,7 @@ resource "aws_dynamodb_table_item" "dev_gp_ods_test_data" {
 
   item = <<ITEM
 {
-  "PracticeOdsCode": {"S": "ABC123"},
+  "PracticeOdsCode": {"S": "ABC1234"},
   "IcbOdsCode": {"S": "123ABC"},
   "LastUpdated": {"S": "2026-03-18T04:00:12.660197+0000"},
   "PracticeName": {"S": "TEST MEDICAL CENTRE"},
