@@ -86,10 +86,10 @@ resource "aws_dynamodb_table_item" "dev_requesting_gp_ods_test_data" {
   "PracticeOdsCode": {"S": "ABC1234"},
   "IcbOdsCode": {"S": "123ABC"},
   "LastUpdated": {"S": "2026-03-18T04:00:12.660197+0000"},
-  "PracticeName": {"S": "TEST MEDICAL CENTRE"},
+  "PracticeName": {"S": "REQUESTING TEST MEDICAL CENTRE"},
   "PracticeStatus": {"S": "Active"},
   "SupplierLastUpdated": {"S": "2026-03-18T04:00:12.660197+0000"},
-  "SupplierName": {"S": "TEST NAME"}
+  "SupplierName": {"S": "REQUESTING TEST NAME"}
 }
 ITEM
 }
@@ -108,7 +108,7 @@ resource "aws_dynamodb_table_item" "dev_sending_gp_ods_test_data" {
   "PracticeName": {"S": "SENDING TEST MEDICAL CENTRE"},
   "PracticeStatus": {"S": "Active"},
   "SupplierLastUpdated": {"S": "2026-03-18T04:00:12.660197+0000"},
-  "SupplierName": {"S": "TEST NAME"}
+  "SupplierName": {"S": "SENDING TEST NAME"}
 }
 ITEM
 }
