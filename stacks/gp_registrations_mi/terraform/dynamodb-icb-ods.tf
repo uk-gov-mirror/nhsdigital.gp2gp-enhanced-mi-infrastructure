@@ -75,7 +75,7 @@ resource "aws_iam_policy" "dynamodb_policy_bulk_icb_ods_data_lambda" {
   })
 }
 
-resource "aws_dynamodb_table_item" "dev_icb_ods_test_data" {
+resource "aws_dynamodb_table_item" "dev_requesting_icb_ods_test_data" {
   count      = var.environment == "dev" ? 1 : 0
 
   table_name = aws_dynamodb_table.mi_api_icb_ods.name
@@ -92,7 +92,7 @@ ITEM
 
 }
 
-resource "aws_dynamodb_table_item" "dev_icb_ods_test_data" {
+resource "aws_dynamodb_table_item" "dev_sending_icb_ods_test_data" {
   count      = var.environment == "dev" ? 1 : 0
 
   table_name = aws_dynamodb_table.mi_api_icb_ods.name
@@ -101,7 +101,7 @@ resource "aws_dynamodb_table_item" "dev_icb_ods_test_data" {
 item = <<ITEM
 {
   "IcbOdsCode": {"S": "123XYZ"},
-  "IcbName": {"S": "SECONDARY TEST ICB NAME"},
+  "IcbName": {"S": "SENDING TEST ICB NAME"},
   "IcbStatus": {"S": "Active"},
   "LastUpdated": {"S": "2026-03-18T04:00:12.660197+0000"},
 }

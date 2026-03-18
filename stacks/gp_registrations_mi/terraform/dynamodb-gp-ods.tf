@@ -75,7 +75,7 @@ resource "aws_iam_policy" "dynamodb_policy_bulk_ods_data_lambda" {
   })
 }
 
-resource "aws_dynamodb_table_item" "dev_gp_ods_test_data" {
+resource "aws_dynamodb_table_item" "dev_requesting_gp_ods_test_data" {
   count      = var.environment == "dev" ? 1 : 0
 
   table_name = aws_dynamodb_table.mi_api_gp_ods.name
@@ -94,7 +94,7 @@ resource "aws_dynamodb_table_item" "dev_gp_ods_test_data" {
 ITEM
 }
 
-resource "aws_dynamodb_table_item" "dev_secondary_gp_ods_test_data" {
+resource "aws_dynamodb_table_item" "dev_sending_gp_ods_test_data" {
   count      = var.environment == "dev" ? 1 : 0
 
   table_name = aws_dynamodb_table.mi_api_gp_ods.name
@@ -105,7 +105,7 @@ resource "aws_dynamodb_table_item" "dev_secondary_gp_ods_test_data" {
   "PracticeOdsCode": {"S": "XYZ4567"},
   "IcbOdsCode": {"S": "123XYZ"},
   "LastUpdated": {"S": "2026-03-18T04:00:12.660197+0000"},
-  "PracticeName": {"S": "SECONDARY TEST MEDICAL CENTRE"},
+  "PracticeName": {"S": "SENDING TEST MEDICAL CENTRE"},
   "PracticeStatus": {"S": "Active"},
   "SupplierLastUpdated": {"S": "2026-03-18T04:00:12.660197+0000"},
   "SupplierName": {"S": "TEST NAME"}
