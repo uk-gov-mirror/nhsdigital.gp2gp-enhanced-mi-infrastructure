@@ -84,7 +84,7 @@ resource "aws_dynamodb_table_item" "dev_requesting_icb_ods_test_data" {
   item = <<ITEM
 {
   "IcbOdsCode": {"S": "123ABC"},
-  "IcbName": {"S": "TEST ICB NAME"},
+  "IcbName": {"S": "REQUESTING TEST ICB NAME"},
   "IcbStatus": {"S": "Active"},
   "LastUpdated": {"S": "2026-03-18T04:00:12.660197+0000"},
 }
