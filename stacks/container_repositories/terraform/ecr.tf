@@ -41,7 +41,7 @@ data "aws_ssm_parameter" "prod-aws-account-id" {
 }
 
 resource "aws_ecr_lifecycle_policy" "gp_registrations_mi" {
-  count = var.environment == "prod" ? 1 : 0
+  count      = var.environment == "prod" ? 1 : 0
   repository = aws_ecr_repository.gp_registrations_mi.name
   policy     = <<EOF
   {
