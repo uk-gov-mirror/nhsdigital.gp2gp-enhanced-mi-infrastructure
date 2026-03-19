@@ -18,15 +18,17 @@ on:
     branches: [main]
     paths:
       - "lambdas/degrades_reporting/**"
-      - "../../stacks/degrades_reporting/**"
+      - "stacks/degrades_reporting/**"
       - ".github/workflows/deploy-degrades.yml"
+      - "tasks_github_actions.sh"
 
   pull_request:
     branches: [main]
     paths:
       - "lambdas/degrades_reporting/**"
-      - "../../stacks/degrades_reporting/**"
+      - "stacks/degrades_reporting/**"
       - ".github/workflows/deploy-degrades.yml"
+      - "tasks_github_actions.sh"
 
 permissions:
   pull-requests: write

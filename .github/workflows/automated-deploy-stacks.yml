@@ -9,6 +9,7 @@ on:
       - "stacks/base_networking/**"
       - "stacks/ecs_cluster/**"
       - ".github/workflows/automated-deploy-stacks.yml"
+      - "tasks_github_actions.sh"
 
 permissions:
   pull-requests: write

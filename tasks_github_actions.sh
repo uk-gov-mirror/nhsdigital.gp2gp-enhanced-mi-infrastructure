@@ -50,7 +50,7 @@ function build_lambda_layer {
     requirements_file="lambdas/requirements/$layer_name_requirements.txt"
 
     if [ ! -f "$requirements_file" ]; then
-        requirements_file="lambdas/requirements/requirements_$layer_name.txt"
+        requirements_file="lambdas/requirements/${layer_name}_requirements.txt"
     fi
     if [ -f "$requirements_file" ]; then
         python3 -m venv create_layer
