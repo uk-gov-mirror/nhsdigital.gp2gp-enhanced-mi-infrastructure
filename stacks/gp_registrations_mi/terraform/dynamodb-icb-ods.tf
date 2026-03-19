@@ -79,7 +79,7 @@ resource "aws_dynamodb_table_item" "dev_requesting_icb_ods_test_data" {
   count = var.environment == "dev" ? 1 : 0
 
   table_name = aws_dynamodb_table.mi_api_icb_ods.name
-  hash_key   = aws_dynamodb_table.mi_api_icb_ods.hash_keyF
+  hash_key   = aws_dynamodb_table.mi_api_icb_ods.hash_key
 
   item = <<ITEM
 {
