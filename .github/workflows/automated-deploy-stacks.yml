@@ -5,9 +5,9 @@ on:
     branches:
       - main
     paths:
-      - "../../stacks/container_repositories/**"
-      - "../../stacks/base_networking/**"
-      - "../../stacks/ecs_cluster/**"
+      - "stacks/container_repositories/**"
+      - "stacks/base_networking/**"
+      - "stacks/ecs_cluster/**"
       - ".github/workflows/automated-deploy-stacks.yml"
 
 permissions:
