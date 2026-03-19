@@ -28,7 +28,7 @@ def create_modify_csv(
     derived_columns = derived_columns or {}
 
     with open(file_path, newline="") as original, open(
-        f"stacks/gp-registrations-mi/terraform/{modify_file_path}", "w", newline=""
+        f"stacks/gp_registrations_mi/terraform/{modify_file_path}", "w", newline=""
     ) as output:
         reader = csv.DictReader(original, delimiter=",", fieldnames=headers_list)
         csv_modified_rows = []
