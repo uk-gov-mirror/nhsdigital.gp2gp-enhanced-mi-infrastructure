@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths:
-      - "../../stacks/gp_registrations_mi/**"
+      - "stacks/gp_registrations_mi/**"
       - ".github/workflows/automated-deploy-gp-registrations-mi.yml"
 
 permissions:
