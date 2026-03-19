@@ -52,7 +52,6 @@ resource "aws_iam_policy" "dynamodb_policy_ods_enrichment_lambda" {
   })
 }
 
-
 resource "aws_iam_policy" "dynamodb_policy_bulk_ods_data_lambda" {
   name = "dynamodb_${aws_dynamodb_table.mi_api_gp_ods.name}_bulk_update_lambda_policy"
   path = "/"
@@ -73,4 +72,42 @@ resource "aws_iam_policy" "dynamodb_policy_bulk_ods_data_lambda" {
       }
     ]
   })
+}
+
+resource "aws_dynamodb_table_item" "dev_requesting_gp_ods_test_data" {
+  count = var.environment == "dev" ? 1 : 0
+
+  table_name = aws_dynamodb_table.mi_api_gp_ods.name
+  hash_key   = aws_dynamodb_table.mi_api_gp_ods.hash_key
+
+  item = <<ITEM
+{
+  "PracticeOdsCode": {"S": "ABC1234"},
+  "IcbOdsCode": {"S": "123ABC"},
+  "LastUpdated": {"S": "2026-03-18T04:00:12.660197+0000"},
+  "PracticeName": {"S": "REQUESTING TEST MEDICAL CENTRE"},
+  "PracticeStatus": {"S": "Active"},
+  "SupplierLastUpdated": {"S": "2026-03-18T04:00:12.660197+0000"},
+  "SupplierName": {"S": "REQUESTING TEST NAME"}
+}
+ITEM
+}
+
+resource "aws_dynamodb_table_item" "dev_sending_gp_ods_test_data" {
+  count = var.environment == "dev" ? 1 : 0
+
+  table_name = aws_dynamodb_table.mi_api_gp_ods.name
+  hash_key   = aws_dynamodb_table.mi_api_gp_ods.hash_key
+
+  item = <<ITEM
+{
+  "PracticeOdsCode": {"S": "XYZ4567"},
+  "IcbOdsCode": {"S": "123XYZ"},
+  "LastUpdated": {"S": "2026-03-18T04:00:12.660197+0000"},
+  "PracticeName": {"S": "SENDING TEST MEDICAL CENTRE"},
+  "PracticeStatus": {"S": "Active"},
+  "SupplierLastUpdated": {"S": "2026-03-18T04:00:12.660197+0000"},
+  "SupplierName": {"S": "SENDING TEST NAME"}
+}
+ITEM
 }
