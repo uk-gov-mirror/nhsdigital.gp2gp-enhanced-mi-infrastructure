@@ -105,7 +105,7 @@ jobs:
       - name: Setup Terraform variables
         id: vars
         run: |-
-          IMAGE_TAG=$(aws ecr describe-images --repository-name ${{ secrets.AWS_ECR_REPOSITORY }} --query 'sort_by(imageDetails,& imagePushedAt)[-1].imageTags[0]')
+          IMAGE_TAG=$(aws ecr describe-images --repository-name ${{ secrets.AWS_ECR_REPOSITORY }} --query 'sort(sort_by(imageDetails,&imagePushedAt)[-1].imageTags || `[]`)[0]')
           cat > pipeline.auto.tfvars <<EOF
           gp_registrations_mi_image_tag = $IMAGE_TAG
           environment = "${{ vars.AWS_ENVIRONMENT }}"
