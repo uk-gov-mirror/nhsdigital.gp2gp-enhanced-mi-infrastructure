@@ -24,7 +24,7 @@ In order to manually trigger this lambda which is normally triggered by SQS you 
 {
   "Records": [
     {
-      "body": "{\"eventId\": \"TEST-EVENT-<ID>\", \"eventType\": \"DEGRADES\", \"eventGeneratedDateTime\": \"YYYY-MM-DDT10:00:00Z\", \"payload\": [{\"Type\": \"TEST_TYPE\", \"Reason\": \"TEST_REASON_CODE_999\"}]}"
+      "body": "{\"eventId\": \"123\", \"eventType\": \"DEGRADES\", \"eventGeneratedDateTime\": \"2026-03-23T10:00:00Z\", \"payload\": {\"degrades\": []}}"
     }
   ]
 }
