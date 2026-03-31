@@ -1,7 +1,7 @@
 import json
 import pytest
 from datetime import datetime
-from lambdas.degrades_reporting.degrades_message_receiver.main import lambda_handler
+from degrades_message_receiver.main import lambda_handler
 from mocks.dynamo_response.degrade_table import (
     SIMPLE_DEGRADES_MESSAGE_DYNAMO_RESPONSE,
     FIRST_DEGRADES_MESSAGE_DYNAMO_RESPONSE,

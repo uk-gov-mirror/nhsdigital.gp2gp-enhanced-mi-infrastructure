@@ -17,13 +17,8 @@ env:
 	./lambdas/venv/bin/pip install pytest pytest-cov pytest-mock
 	@echo "Now activate your venv."
 
-test-degrades:
-	rm -rf tmp/reports || true
-	mkdir -p tmp/reports
-	cd $(DEGRADES_LAMBDA_PATH)  && venv/bin/python3 -m pytest tests/
-
 test-without-coverage:
-	cd ./lambdas && PYTHONPATH=.:./tests ./venv/bin/python3 -m pytest tests
+	cd ./lambdas && PYTHONPATH=.:./tests ./venv/bin/python3 -m pytest  -vv --showlocals tests
 
 test-with-coverage:
 	cd ./lambdas && PYTHONPATH=.:./tests ./venv/bin/python3 -m pytest tests \

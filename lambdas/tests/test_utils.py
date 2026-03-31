@@ -1,19 +1,19 @@
 import os
 import pandas as pd
 from pandas.testing import assert_frame_equal
-from lambdas.degrades_reporting.models.degrade_message import DegradeMessage, Degrade
-from lambdas.tests.conftest import TEST_DEGRADES_DATE
-from lambdas.tests.mocks.dynamo_response.degrade_table import (
+from models.degrade_message import DegradeMessage, Degrade
+from conftest import TEST_DEGRADES_DATE
+from mocks.dynamo_response.degrade_table import (
     simple_message_timestamp,
     FIRST_DEGRADES_MESSAGE_DYNAMO_RESPONSE,
     SIMPLE_DEGRADES_MESSAGE_DYNAMO_RESPONSE,
     COMPLEX_DEGRADES_MESSAGE_DYNAMO_RESPONSE,
 )
-from lambdas.tests.mocks.sqs_messages.degrades import (
+from mocks.sqs_messages.degrades import (
     MOCK_FIRST_DEGRADES_MESSAGE,
     MOCK_COMPLEX_DEGRADES_MESSAGE,
 )
-from lambdas.degrades_reporting.degrade_utils.utils import (
+from degrade_utils.utils import (
     get_key_from_date,
     calculate_number_of_degrades,
     is_degrade,

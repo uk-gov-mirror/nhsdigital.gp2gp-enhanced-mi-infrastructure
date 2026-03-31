@@ -1,10 +1,10 @@
 import os
 import pytest
-from lambdas.degrades_reporting.scripts.populate_table import populate_degrades_table
-from lambdas.tests.conftest import MOCK_BUCKET, REGION_NAME, MOCK_DEGRADES_QUEUE_NAME
+from scripts.populate_table import populate_degrades_table
+from conftest import MOCK_BUCKET, REGION_NAME, MOCK_DEGRADES_QUEUE_NAME
 from moto import mock_aws
 import boto3
-from lambdas.degrades_reporting.degrade_utils.utils import calculate_number_of_degrades
+from degrade_utils.utils import calculate_number_of_degrades
 
 test_date = "2024/01/01"
 
